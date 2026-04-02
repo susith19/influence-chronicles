@@ -1,0 +1,340 @@
+/* post.css */
+:root {
+  --post-bg:         #ffffff;
+  --post-text:       #1a1a1a;
+  --post-muted:      #6b7280;
+  --post-accent:     #111111;
+  --post-red:        #dc2626;
+  --post-blockquote: #f9fafb;
+  --post-border:     #e5e7eb;
+  --post-code-bg:    #0f172a;
+  --post-code-text:  #e2e8f0;
+}
+
+/* ─────────────────────────────────────────
+   CONTAINER
+───────────────────────────────────────── */
+.post-content {
+  background:              var(--post-bg);
+  color:                   var(--post-text);
+  font-family:             "Georgia", "Times New Roman", ui-serif, serif;
+  font-size:               1.08rem;
+  line-height:             1.9;
+  -webkit-font-smoothing:  antialiased;
+  word-wrap:               break-word;
+  overflow-wrap:           break-word;
+  hyphens:                 auto;
+}
+
+/* ─────────────────────────────────────────
+   HEADINGS — Playfair Display editorial
+───────────────────────────────────────── */
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+  font-family:    "Playfair Display", Georgia, ui-serif, serif;
+  font-weight:    700;
+  color:          var(--post-accent);
+  line-height:    1.25;
+  letter-spacing: -0.02em;
+  margin:         2.2rem 0 0.8rem;
+}
+
+.post-content h1 { font-size: 2.2rem;  margin-top: 0.5rem; }
+.post-content h2 {
+  font-size:      1.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom:  2px solid var(--post-border);
+}
+.post-content h3 { font-size: 1.35rem; }
+.post-content h4 {
+  font-size:      1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:          var(--post-muted);
+}
+
+/* ─────────────────────────────────────────
+   PARAGRAPHS
+───────────────────────────────────────── */
+.post-content p {
+  margin:      0 0 1.5rem;
+  color:       var(--post-text);
+  font-size:   1.05rem;
+  line-height: 1.9;
+  text-align:  justify;
+}
+
+/* drop-cap on first paragraph */
+.post-content > p:first-of-type::first-letter {
+  float:         left;
+  font-family:   "Playfair Display", Georgia, serif;
+  font-size:     4.2rem;
+  line-height:   0.82;
+  padding-right: 0.1em;
+  padding-top:   0.06em;
+  font-weight:   700;
+  color:         var(--post-red);
+}
+
+/* ─────────────────────────────────────────
+   LINKS
+───────────────────────────────────────── */
+.post-content a {
+  color:                     var(--post-red);
+  text-decoration:           underline;
+  text-underline-offset:     3px;
+  text-decoration-thickness: 1px;
+  transition:                color 0.15s, opacity 0.15s;
+}
+.post-content a:hover   { opacity: 0.75; text-decoration: none; }
+.post-content a:focus-visible {
+  outline:        3px solid rgba(220, 38, 38, 0.25);
+  outline-offset: 2px;
+  border-radius:  3px;
+}
+
+/* ─────────────────────────────────────────
+   IMAGES / FIGURES
+───────────────────────────────────────── */
+.post-content figure {
+  margin:     2rem 0;
+  text-align: center;
+}
+
+.post-content img {
+  max-width:    100%;
+  height:       auto;
+  display:      block;
+  margin:       0 auto;
+  border-radius: 3px;
+  box-shadow:   0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.post-content figcaption {
+  margin-top: 0.6rem;
+  font-size:  0.85rem;
+  color:      var(--post-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ─────────────────────────────────────────
+   BLOCKQUOTES — editorial pull-quote
+───────────────────────────────────────── */
+.post-content blockquote {
+  margin:        2rem 0;
+  padding:       1.25rem 1.5rem 1.25rem 1.75rem;
+  border-left:   4px solid var(--post-red);
+  background:    var(--post-blockquote);
+  border-radius: 0 4px 4px 0;
+  font-family:   "Playfair Display", Georgia, serif;
+  font-style:    italic;
+  font-size:     1.15rem;
+  color:         #374151;
+  line-height:   1.75;
+}
+
+.post-content blockquote p {
+  margin:    0;
+  font-size: inherit;
+  text-align: left;
+}
+
+.post-content blockquote cite {
+  display:        block;
+  margin-top:     0.75rem;
+  font-size:      0.8rem;
+  font-style:     normal;
+  color:          var(--post-muted);
+  font-family:    ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ─────────────────────────────────────────
+   LISTS
+───────────────────────────────────────── */
+.post-content ul,
+.post-content ol {
+  margin:  0.5rem 0 1.5rem 1.5rem;
+  padding: 0;
+}
+
+.post-content li {
+  margin-bottom: 0.5rem;
+  font-size:     1.02rem;
+  line-height:   1.8;
+}
+
+.post-content ul li::marker { color: var(--post-red); }
+.post-content ol li::marker {
+  color:       var(--post-red);
+  font-weight: 700;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* ─────────────────────────────────────────
+   TABLES
+───────────────────────────────────────── */
+/* Main table container */
+.post-content table {
+  width:              100%;
+  border-collapse:    collapse;
+  margin:             1.5rem 0;
+  font-size:          0.95rem;
+  table-layout:       fixed;
+  background-color:   var(--post-bg);
+}
+
+/* Table header styling */
+.post-content thead {
+  background-color: #1e293b;
+  color:           #f8fafc;
+}
+
+.post-content th {
+  padding:           0.75rem 1rem;
+  font-family:       ui-sans-serif, system-ui, sans-serif;
+  font-weight:       700;
+  text-align:        left;
+  vertical-align:    middle;
+  font-size:         0.8rem;
+  text-transform:    uppercase;
+  letter-spacing:    0.06em;
+  border:            1px solid #1e293b;
+}
+
+/* Table body styling */
+.post-content tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.post-content tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.post-content tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+.post-content tbody tr:nth-child(even) {
+  background-color: #f8f9fb;
+}
+
+.post-content td {
+  padding:          0.5rem 0.5rem;
+  border:           1px solid var(--post-border);
+  color:            var(--post-text);
+  vertical-align:   middle;
+  text-align:       left;
+  word-wrap:        break-word;
+  overflow-wrap:    break-word;
+}
+
+/* Column width distribution */
+.post-content table colgroup {
+  display: table-column-group;
+}
+
+.post-content table col {
+  width: 50%;
+}
+
+/* ─────────────────────────────────────────
+   CODE
+───────────────────────────────────────── */
+.post-content pre {
+  margin:        1.5rem 0;
+  padding:       1.25rem 1.5rem;
+  overflow-x:    auto;
+  border-radius: 4px;
+  background:    var(--post-code-bg);
+  color:         var(--post-code-text);
+  font-family:   ui-monospace, "SFMono-Regular", Menlo, Monaco, monospace;
+  font-size:     0.88rem;
+  line-height:   1.7;
+}
+
+.post-content code {
+  background:    rgba(17, 17, 17, 0.07);
+  padding:       0.15em 0.45em;
+  border-radius: 3px;
+  font-size:     0.9em;
+  font-family:   ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color:         var(--post-red);
+}
+
+.post-content pre code {
+  background: none;
+  padding:    0;
+  color:      inherit;
+  font-size:  inherit;
+}
+
+/* ─────────────────────────────────────────
+   HR
+───────────────────────────────────────── */
+.post-content hr {
+  border:     none;
+  border-top: 2px solid var(--post-border);
+  margin:     2.5rem 0;
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE VIDEO EMBEDS
+───────────────────────────────────────── */
+.post-content .embed-wrap,
+.post-content .video-wrap {
+  position:       relative;
+  padding-bottom: 56.25%;
+  height:         0;
+  overflow:       hidden;
+  margin:         1.75rem 0;
+  border-radius:  4px;
+}
+
+.post-content .embed-wrap iframe,
+.post-content .embed-wrap video,
+.post-content .video-wrap iframe,
+.post-content .video-wrap video {
+  position: absolute;
+  width:    100%;
+  height:   100%;
+  left:     0;
+  top:      0;
+  border:   0;
+}
+
+.post-content iframe {
+  max-width:     100%;
+  border-radius: 4px;
+  margin:        1rem 0;
+}
+
+/* ─────────────────────────────────────────
+   MOBILE
+───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .post-content {
+    font-size: 1rem;
+  }
+
+  .post-content h1 { font-size: 1.7rem;  }
+  .post-content h2 { font-size: 1.35rem; }
+  .post-content h3 { font-size: 1.15rem; }
+
+  .post-content > p:first-of-type::first-letter {
+    font-size: 3.2rem;
+  }
+
+  .post-content blockquote {
+    padding:   1rem 1rem 1rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .post-content p { text-align: left; }
+}

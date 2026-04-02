@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  images: {
+    domains: ["picsum.photos"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "truthmatternow.com",
+        pathname: "/uploads/**"
+      }
+    ]
+  }
 };
 
 export default nextConfig;
